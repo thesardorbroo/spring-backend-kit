@@ -4,13 +4,23 @@ Java / Spring Boot backend loyihalari uchun Claude Code qoidalari (`rules/`) va 
 
 ## O'rnatish
 
+Loyihangiz papkasida terminalda:
+
 ```bash
-claude plugin marketplace add thesardorbroo/spring-backend-kit
-claude plugin install spring-backend-kit@spring-backend-kit
+claude plugin marketplace add thesardorbroo/spring-backend-kit --scope project
+claude plugin install spring-backend-kit@spring-backend-kit --scope project
 ```
 
-Skill'lar shundan keyin ishlaydi. Rule'lar plugin bilan o'zi yuklanmaydi, ularni loyihangizga nusxalash uchun
-Claude Code ichida yozing:
+`--scope` plugin kimga ishlashini belgilaydi:
+
+| Variant | Kimga ishlaydi |
+|---|---|
+| `--scope project` | Shu loyihadagi hammaga: sozlama `.claude/settings.json` ga yoziladi, uni commit qiling |
+| `--scope local` | Faqat sizga, faqat shu loyihada |
+| yozilmasa (`user`) | Faqat sizga, hamma loyihalaringizda |
+
+Skill'lar Claude Code qayta ochilgandan keyin ishlaydi. Rule'lar plugin bilan o'zi yuklanmaydi, ularni loyihangizga
+nusxalash uchun Claude Code ichida yozing:
 
 ```
 /spring-backend-kit:install-rules                 # hamma rule'lar, joriy loyihaga
@@ -19,6 +29,15 @@ Claude Code ichida yozing:
 ```
 
 Pluginsiz o'rnatish: `rules/*.md` ni `.claude/rules/` ga, `skills/<nom>/` ni `.claude/skills/` ga nusxalang.
+
+## Yangilash
+
+```bash
+claude plugin update spring-backend-kit@spring-backend-kit
+```
+
+Keyin Claude Code'ni qayta oching va `/spring-backend-kit:install-rules` ni yana ishga tushiring: nusxalangan rule'lar
+o'zi yangilanmaydi. Farq qiladigan fayllar sizdan so'ramasdan almashtirilmaydi.
 
 ## Rules
 
