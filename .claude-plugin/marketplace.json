@@ -1,0 +1,12 @@
+{
+  "name": "spring-backend-kit",
+  "description": "Java / Spring Boot backend uchun Claude Code rule va skill'lari",
+  "owner": { "name": "thesardorbroo" },
+  "plugins": [
+    {
+      "name": "spring-backend-kit",
+      "source": "./",
+      "description": "Java / Spring Boot backend uchun Claude Code rule va skill'lari"
+    }
+  ]
+}
