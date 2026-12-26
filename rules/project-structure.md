@@ -7,19 +7,42 @@
 - Paketlar faqat kerak bo'lganda ochiladi, bo'sh paket yaratilmaydi.
 
 ## Modullar
+Tuzilish ilovaning client plugini (boshqa servislar ulanadigan kutubxona) shu loyihada turishiga bog'liq.
+
+**Client plugin shu loyihada tursa**, loyiha ikki modulga bo'linadi: `app/src/main` va `client/src/main`.
 ```
 my-project/
 ├── app/                 # backend ilova moduli
-│   ├── docs/            # README.md, ARCHITECTURE.md, GUIDES.md
-│   ├── docker/          # docker-compose.yml, Dockerfile
-│   ├── postman/         # Postman collection JSON
-│   ├── mockoon/         # mock server sozlamalari
 │   └── src/
 │       ├── main/java/
 │       ├── main/resources/
-│       └── test/java/   # tuzilishi main/java ning aynan nusxasi
-└── client-plugin/       # boshqa servislar uchun client (alohida modul)
+│       └── test/java/
+├── client/              # boshqa servislar uchun client plugin moduli
+│   └── src/
+│       ├── main/java/
+│       └── test/java/
+├── docs/                # README.md, ARCHITECTURE.md, GUIDES.md
+├── docker/              # docker-compose.yml, Dockerfile
+├── postman/             # Postman collection JSON
+└── mockoon/             # mock server sozlamalari
 ```
+
+**Client plugin loyihada bo'lmasa**, modul ochilmaydi, kod to'g'ridan `src/main` da turadi.
+```
+my-project/
+├── src/
+│   ├── main/java/
+│   ├── main/resources/
+│   └── test/java/
+├── docs/
+├── docker/
+├── postman/
+└── mockoon/
+```
+
+- `test/java/` tuzilishi `main/java/` ning aynan nusxasi bo'ladi.
+- `client` moduli `app` ga bog'lanmaydi.
+- Quyidagi paketlar tuzilishi ilova kodiga tegishli: `app/src/main` yoki `src/main`.
 
 ## `src/main/java/<base-package>/`
 ```
