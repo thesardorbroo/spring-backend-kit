@@ -39,8 +39,8 @@ service/
   domeniga kiradi. Bu odatda nomdagi birinchi so'z (`InvoicePaymentService` → `invoice`).
 - **DTO**:
   - domenning o'z paketi bo'lsa va DTO'ni faqat shu domen ishlatsa, `service/<domen>/dto/` ga tushadi;
-  - boshqa hamma holatda umumiy `dto/` da turadi.
-- Criteria, mapper va repository o'z umumiy paketlarida qoladi (`service/criteria/`, `mapper/`, `repository/`).
+  - boshqa hamma holatda umumiy `service/dto/` da turadi.
+- Criteria, mapper va repository o'z umumiy paketlarida qoladi (`service/criteria/`, `service/mapper/`, `repository/`).
 - Test klassi testlanayotgan klass bilan bir paketda turadi.
 - Tashqi tizim integratsiyasi bu qoidaga kirmaydi: u doim o'z paketida turadi (`external-integration.md`).
 

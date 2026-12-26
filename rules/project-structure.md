@@ -51,23 +51,26 @@ config/                  Spring @Configuration beanlari
   property/              @ConfigurationProperties klasslari
 domain/                  entitylar
   enumeration/           domen enumlari
-dto/                     umumiy DTO lar
-  request/               kiruvchi DTO
-  response/              chiquvchi DTO
-mapper/                  Entity <-> DTO
 service/                 bitta servisli domenlarning interfeyslari
   impl/                  ularning implementatsiyalari
   <domen>/               ikki va undan ko'p servisli domen (packaging.md)
     impl/
     dto/                 faqat shu domen ishlatadigan DTO lar
-  <tizim>/               tashqi tizim integratsiyasi (external-integration.md)
+  dto/                   umumiy DTO lar
+    request/             kiruvchi DTO
+    response/            chiquvchi DTO
+  mapper/                Entity <-> DTO
+  client/                tashqi tizim client interfeyslari: PaymentClient (external-integration.md)
+    feign/               Feign implementatsiyalari: PaymentFeignClient
   integration/           hamma tashqi tizim uchun umumiy texnik kod
   criteria/              ro'yxat filtrlari (criteria-filter.md)
   sync/                  sinxronlash servislari (sync-and-schedule.md)
   strategy/              Strategy interfeyslari
     impl/
+    client/
   factory/               Factory interfeyslari
     impl/
+    client/
 schedule/                rejalashtirilgan vazifalar
   impl/
 repository/              ma'lumotlarga kirish

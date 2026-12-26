@@ -5,19 +5,23 @@ paths:
 ---
 # Tashqi API integratsiyasi (Feign)
 
-Har tashqi tizim o'z paketida turadi: `service/<tizim>/`. Namuna: `service/payment/`.
+Tashqi tizim clientlari `service/client/` paketida turadi. Klass nomi tizim nomi bilan boshlanadi.
+Namuna: `service/client/PaymentClient`, `service/client/feign/PaymentFeignClient`.
 
 ```
-service/<tizim>/
-  <Tizim>Service.java            domen uchun ochiq servis (DTO qaytaradi)
+service/
+  <Tizim>Service.java              domen uchun ochiq servis (DTO qaytaradi)
   impl/<Tizim>ServiceImpl.java
-  client/<Tizim>Client.java      client interfeysi (Feign'ga bog'liq emas)
-  client/feign/<Tizim>FeignClient.java
-  client/dto/                    tashqi API modellari (class, nomi DTO bilan tugaydi)
-  auth/                          token provider, interceptor, error decoder, properties
-  config/<Tizim>FeignConfiguration.java
-  mapper/<Tizim>Mapper.java      tashqi DTO -> ichki DTO
-  dto/                           ichki DTO (domen ishlatadi)
+  client/
+    <Tizim>Client.java             client interfeysi (Feign'ga bog'liq emas)
+    feign/<Tizim>FeignClient.java  Feign implementatsiyasi
+    dto/                           tashqi API modellari (class, nomi DTO bilan tugaydi)
+    auth/                          token provider, interceptor, error decoder
+  mapper/<Tizim>Mapper.java        tashqi DTO -> ichki DTO
+  dto/                             ichki DTO (domen ishlatadi)
+config/
+  <Tizim>FeignConfiguration.java
+  property/<Tizim>Properties.java
 ```
 
 Hamma tashqi tizim uchun umumiy texnik kod **bir marta** yoziladi va bitta paketda turadi:
@@ -32,7 +36,7 @@ service/integration/
 
 ## Qoidalar
 - Bitta g'oya har tizim uchun qayta yozilmaydi: `PaymentCallGuard`, `@PaymentInstant` kabi nusxalar ochilmaydi.
-  Tizimga xos paketda faqat shu tizimning o'ziga xos kodi (client, DTO, mapper, login so'rovi, sozlama) turadi.
+  Tizim nomi bilan faqat shu tizimning o'ziga xos kodi (client, DTO, mapper, login so'rovi, sozlama) yoziladi.
 - Feign client `@FeignClient(name, contextId, url = "${<tizim>.base-url}", configuration = ...)` bilan e'lon qilinadi.
   Timeoutlar `spring.cloud.openfeign.client.config.<tizim>` da sozlanadi.
 - Tashqi DTO domenga chiqmaydi: mapper ularni ichki DTO'ga o'giradi.
