@@ -1,13 +1,13 @@
 ---
 paths:
-  - "src/main/java/**/*.java"
+  - "**/src/main/java/**/*.java"
 ---
 # Loglash
 
 Qayerda log yoziladi:
 - Spring beanlarining (controller, servis, connector, sync, schedule, tashqi client o'rami) har bir **public metodi**
   **kirishda** va **chiqishda** log yozadi.
-- Lombok/MapStruct generatsiya qiladigan kod (getter, setter, mapper) va sof `utils` funksiyalari bundan mustasno.
+- Lombok/MapStruct generatsiya qiladigan kod (getter, setter, mapper) va sof `util` funksiyalari bundan mustasno.
 
 Daraja:
 

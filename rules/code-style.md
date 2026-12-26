@@ -1,6 +1,6 @@
 ---
 paths:
-  - "src/main/java/**/*.java"
+  - "**/src/main/java/**/*.java"
 ---
 # Kod uslubi
 
@@ -41,7 +41,7 @@ paths:
 - Aniq biznes qoidani bajarmaydigan bir qatorli yordamchi metod yozilmaydi
   (masalan `private Instant startOf(LocalDate day) { return day.atStartOfDay(zone).toInstant(); }`).
   Bunday amal yoki o'z joyida yoziladi, yoki shu turdagi umumiy komponentga qo'shiladi:
-  vaqt uchun `TimeProvider` (`time.startOfDay(day)`), umumiy amallar uchun `utils` klasslari,
+  vaqt uchun `TimeProvider` (`time.startOfDay(day)`), umumiy amallar uchun `util` klasslari,
   qiymat obyektiga tegishli bo'lsa o'sha klassga (`DateRange.periodOf`).
 - `Result` natijasini "muvaffaqiyatsiz bo'lsa zaxira qiymat" qilib o'raydigan umumiy yordamchi
   (`dataOr(result, fallback)`) yozilmaydi. Natija chaqirilgan joyda o'z `if` i bilan tekshiriladi.

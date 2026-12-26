@@ -1,6 +1,6 @@
 ---
 paths:
-  - "src/main/java/**/*.java"
+  - "**/src/main/java/**/*.java"
 ---
 # Servis chegaralari, connector va yig'uvchi servislar
 
@@ -17,7 +17,8 @@ paths:
   (`PaymentOrderService`, `CustomerManagerService`, `OrderCustomerService`).
 - Connectorning o'z repositorysi bo'lmaydi. U ikki tomon servisini (yoki tashqi client'ni) chaqiradi,
   DTO yig'adi va umumiy javob klassini (masalan `Result<T>`) qaytaradi.
-- Joylashuvi: interfeys `service/`, implementatsiya `service/impl/` (yoki domen papkasi, masalan `service/order/`).
+- Joylashuvi domendagi servislar soniga bog'liq (`packaging.md`): bitta servis bo'lsa `service/`,
+  ikki va undan ko'p bo'lsa `service/<domen>/`.
 
 ## Yig'uvchi (stats / monitoring) servis
 - Bir nechta servisdan ma'lumot yig'adigan o'qish servisi quyidagicha ishlaydi:
@@ -27,4 +28,4 @@ paths:
 - Sahifadagi so'rovlar soni o'zgarmas bo'ladi: har qator uchun alohida so'rov (N+1) yuborilmaydi.
 - Bunday servis tranzaksiya ochmaydi, ayniqsa tashqi tizim chaqirilsa.
 - Nomi `<Domen>StatsService` yoki `<Domen>Service` (`OrderStatsService`, `MonitoringService`).
-  Uning DTO'lari domen `dto/` papkasida turadi.
+  Uning DTO'lari joylashuvi ham `packaging.md` bo'yicha.

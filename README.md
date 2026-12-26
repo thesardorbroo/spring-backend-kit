@@ -28,7 +28,8 @@ Pluginsiz o'rnatish: `rules/*.md` ni `.claude/rules/` ga, `skills/<nom>/` ni `.c
 | `sql` | SQL/JPQL so'rovlar va proyeksiyalar |
 | `javadoc` | Javadoc yozish |
 | `logging` | Log yozish |
-| `packaging` | Domen bo'yicha paketlash |
+| `project-structure` | Modullar, paketlar va resurslar tuzilishi |
+| `packaging` | Servislarni domen bo'yicha paketlash |
 | `criteria-filter` | Ro'yxat filtrlari |
 | `sync-and-schedule` | Sinxronlash va rejalashtirilgan vazifalar |
 | `database` | PostgreSQL va Liquibase |

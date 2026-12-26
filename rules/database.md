@@ -1,8 +1,8 @@
 ---
 paths:
-  - "src/main/resources/db/**"
-  - "src/main/java/**/domain/**/*.java"
-  - "src/main/java/**/repository/**/*.java"
+  - "**/src/main/resources/db/**"
+  - "**/src/main/java/**/domain/**/*.java"
+  - "**/src/main/java/**/repository/**/*.java"
 ---
 # Ma'lumotlar bazasi (PostgreSQL + Liquibase)
 

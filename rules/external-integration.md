@@ -1,7 +1,7 @@
 ---
 paths:
-  - "src/main/java/**/*.java"
-  - "src/main/resources/application*.yml"
+  - "**/src/main/java/**/*.java"
+  - "**/src/main/resources/application*.yml"
 ---
 # Tashqi API integratsiyasi (Feign)
 

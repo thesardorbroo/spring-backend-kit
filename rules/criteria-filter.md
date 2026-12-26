@@ -1,6 +1,6 @@
 ---
 paths:
-  - "src/main/java/**/*.java"
+  - "**/src/main/java/**/*.java"
 ---
 # Criteria va filtrlar
 
@@ -53,5 +53,5 @@ paths:
 ## Bo'sh qiymatlar
 - Bo'sh qiymat (`null`, bo'sh qator) filtrni o'chiradi: yordamchi `null` qaytaradi, `combine`/`anyOf` uni tashlab ketadi.
 - Bo'sh kolleksiya hech narsa topmaydi: `inSpec` buni `disjunction` bilan qiladi.
-- Normalizatsiya talab qiladigan qiymat (masalan telefon raqami) filtrga berilishidan oldin `utils` orqali normallashtiriladi
+- Normalizatsiya talab qiladigan qiymat (masalan telefon raqami) filtrga berilishidan oldin `util` orqali normallashtiriladi
   (`PhoneNumberUtils`).
